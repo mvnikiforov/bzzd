@@ -48,9 +48,12 @@ scripts/autocommit.mjs         автокоммит и пуш при сохра�
 ## Локальная работа
 
 ```bash
+cd ~/Projects/bzzd
 node scripts/autocommit.mjs                 # автокоммит вручную
-systemctl --user status mysite-autocommit   # фоновый сервис
+systemctl --user status bzzd-autocommit    # фоновый сервис
 ```
 
+Репозиторий: https://github.com/mvnikiforov/bzzd
+
 Любое сохранение файлов уходит в GitHub и публикуется на GitHub Pages:
-https://mvnikiforov.github.io/mysite/
+https://mvnikiforov.github.io/bzzd/
