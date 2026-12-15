@@ -513,6 +513,7 @@ h2 {
 .scenes {
   --p: 0;
   position: relative;
+  overflow-x: clip;
 }
 
 .scenes-glow {
