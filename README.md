@@ -34,7 +34,7 @@ script.js                      слайдер, предпросмотр фото
 assets/coloring/*.jpg          превью раскрасок
 assets/coloring/*.pdf          листы для печати: A5 альбомный, поля 8 мм
 assets/favicon.svg             иконка сайта
-assets/before-after/*.jpg     фото раскраски и результат генерации в слайдере
+assets/scenes/*.jpg           сюжеты для выбора (4 сцены)
 .github/workflows/pages.yml    публикация на GitHub Pages
 scripts/autocommit.mjs         автокоммит и пуш при сохранении
 ```
