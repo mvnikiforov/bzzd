@@ -260,8 +260,24 @@ h1 em {
   pointer-events: none;
 }
 
-.compare-img.after {
+.compare-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
   clip-path: inset(0 0 0 var(--pos));
+}
+
+/* Размытое продолжение кадра: чтобы при уменьшении картинки не было пустых краёв */
+.compare-layer::before {
+  content: "";
+  position: absolute;
+  inset: -8%;
+  background: url("assets/before-after/after-ferrari.jpg") center / cover no-repeat;
+  filter: blur(18px) brightness(0.85);
+}
+
+.compare-img.after {
+  transform: scale(0.9);
 }
 
 .compare-handle {
