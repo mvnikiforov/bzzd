@@ -30,7 +30,7 @@
 ```
 index.html                     главная
 styles.css                     стили и токены (цвета в :root)
-script.js                      слайдер, фильтры, предпросмотр фото
+script.js                      слайдер, предпросмотр фото
 assets/*-line.svg              контуры раскрасок (демо)
 assets/page-rocket.svg         «до»
 assets/scene-rocket.svg        «после»

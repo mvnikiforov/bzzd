@@ -8,20 +8,6 @@ if (compare && compareRange) {
   update();
 }
 
-// Фильтр раскрасок по темам
-const chips = document.querySelectorAll('.chip');
-const cards = document.querySelectorAll('#cards .card');
-
-chips.forEach((chip) => {
-  chip.addEventListener('click', () => {
-    chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
-    const filter = chip.dataset.filter;
-    cards.forEach((card) => {
-      card.hidden = filter !== 'all' && card.dataset.theme !== filter;
-    });
-  });
-});
-
 // Загрузка фото рисунка (демо: без отправки на сервер)
 const form = document.getElementById('upload-form');
 const input = document.getElementById('photo');
