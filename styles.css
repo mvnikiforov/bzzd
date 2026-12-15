@@ -273,7 +273,7 @@ h1 em {
   position: absolute;
   inset: -8%;
   background: url("assets/before-after/after-ferrari.jpg") center / cover no-repeat;
-  filter: blur(18px) brightness(0.85);
+  filter: blur(20px);
 }
 
 .compare-img.after {
