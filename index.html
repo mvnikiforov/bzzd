@@ -8,6 +8,7 @@
       name="description"
       content="Бесплатные раскраски с крупными контурами для мальчиков 4–6 лет. Распечатайте, раскрасьте и оживите рисунок: нейросеть поместит его в нарисованный мир."
     />
+    <script>document.documentElement.classList.add('js');</script>
     <meta name="theme-color" content="#fff7ec" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -27,6 +28,7 @@
         <nav class="main-nav" aria-label="Основная навигация">
           <a href="#library">Раскраски</a>
           <a href="#how">Как работает</a>
+          <a href="#scenes">Сюжеты</a>
           <a href="#pricing">Цена</a>
         </nav>
         <a class="btn btn-primary btn-sm" href="#upload">Оживить рисунок</a>
@@ -234,6 +236,72 @@
             </div>
           </article>
         </div>
+      </section>
+
+      <section class="section scenes wrap" id="scenes">
+        <div class="scenes-glow" aria-hidden="true"></div>
+
+        <div class="section-head reveal">
+          <h2>Выбери сюжет</h2>
+          <p>
+            Реши, в каком мире окажется раскраска. Нейросеть поместит рисунок
+            в выбранную сцену — как будто он там и был нарисован.
+          </p>
+        </div>
+
+        <div class="scene-grid">
+          <button class="scene-card" type="button" aria-pressed="false" style="--delay: 0ms">
+            <span class="scene-shot">
+              <img src="assets/scenes/race-track.jpg" alt="Зелёный гоночный Porsche у боксов на трассе" loading="lazy" />
+            </span>
+            <span class="scene-info">
+              <span class="scene-badge">Гонки</span>
+              <strong>Гоночная трасса</strong>
+              <span class="scene-desc">Пит-лейн, трибуны и ясное небо</span>
+            </span>
+            <span class="scene-check" aria-hidden="true">✓</span>
+          </button>
+
+          <button class="scene-card" type="button" aria-pressed="false" style="--delay: 90ms">
+            <span class="scene-shot">
+              <img src="assets/scenes/police-chase.jpg" alt="Гоночная машина уходит от полиции по мокрой трассе" loading="lazy" />
+            </span>
+            <span class="scene-info">
+              <span class="scene-badge">Погоня</span>
+              <strong>Погоня с полицией</strong>
+              <span class="scene-desc">Мигалки, брызги и скорость</span>
+            </span>
+            <span class="scene-check" aria-hidden="true">✓</span>
+          </button>
+
+          <button class="scene-card" type="button" aria-pressed="false" style="--delay: 180ms">
+            <span class="scene-shot">
+              <img src="assets/scenes/vice-city.jpg" alt="Полицейский суперкар на закатной набережной с пальмами и неоном" loading="lazy" />
+            </span>
+            <span class="scene-info">
+              <span class="scene-badge">Город</span>
+              <strong>Вайс-Сити</strong>
+              <span class="scene-desc">Пальмы, неон и розовый закат</span>
+            </span>
+            <span class="scene-check" aria-hidden="true">✓</span>
+          </button>
+
+          <button class="scene-card" type="button" aria-pressed="false" style="--delay: 270ms">
+            <span class="scene-shot">
+              <img src="assets/scenes/mountain-road.jpg" alt="Полицейский суперкар на горном серпантине в Альпах" loading="lazy" />
+            </span>
+            <span class="scene-info">
+              <span class="scene-badge">Серпантин</span>
+              <strong>Горная дорога</strong>
+              <span class="scene-desc">Альпы, поворот и сосны</span>
+            </span>
+            <span class="scene-check" aria-hidden="true">✓</span>
+          </button>
+        </div>
+
+        <p class="scenes-note reveal">
+          Пока это примеры сюжетов — выбор подключим к генерации вместе с оплатой.
+        </p>
       </section>
 
       <section class="section wrap" id="pricing">

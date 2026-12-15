@@ -508,6 +508,163 @@ h2 {
   color: var(--accent-dark);
 }
 
+/* ---------- scenes ---------- */
+
+.scenes {
+  --p: 0;
+  position: relative;
+}
+
+.scenes-glow {
+  position: absolute;
+  top: 8%;
+  right: -8%;
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(228, 87, 46, 0.16), rgba(228, 87, 46, 0) 70%);
+  filter: blur(20px);
+  pointer-events: none;
+  transform: translateY(calc((var(--p) - 0.5) * 90px));
+}
+
+.scene-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+  margin-top: 2rem;
+}
+
+.scene-card {
+  position: relative;
+  display: block;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: var(--radius);
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background: var(--ink);
+  font: inherit;
+  text-align: left;
+  color: #fff;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+}
+
+.scene-card[aria-pressed="true"] {
+  border-color: var(--accent);
+}
+
+.scene-shot {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.scene-shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: scale(1.08) translateY(calc((var(--p) - 0.5) * -20px));
+  transition: filter 0.25s;
+}
+
+.scene-card:hover .scene-shot img {
+  filter: brightness(1.08);
+}
+
+.scene-shot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(20, 15, 10, 0.8),
+    rgba(20, 15, 10, 0.08) 55%,
+    rgba(20, 15, 10, 0)
+  );
+}
+
+.scene-info {
+  position: absolute;
+  left: 1.4rem;
+  right: 1.4rem;
+  bottom: 1.3rem;
+  display: grid;
+  gap: 0.25rem;
+}
+
+.scene-badge {
+  width: fit-content;
+  margin-bottom: 0.3rem;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  background: var(--accent);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.scene-info strong {
+  font-size: 1.25rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+.scene-desc {
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.scene-check {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+  opacity: 0;
+  transform: scale(0.6);
+  transition: opacity 0.25s, transform 0.25s;
+}
+
+.scene-card[aria-pressed="true"] .scene-check {
+  opacity: 1;
+  transform: none;
+}
+
+.scenes-note {
+  margin: 1.2rem 0 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* Появление при скроллинге + лёгкий параллакс */
+.js #scenes .reveal,
+.js .scene-card {
+  opacity: 0;
+  transform: translateY(34px) scale(0.985);
+  transition: opacity 0.7s ease, transform 0.75s cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+.js .scene-card {
+  transition-delay: var(--delay, 0ms);
+}
+
+.js #scenes.is-visible .reveal,
+.js #scenes.is-visible .scene-card {
+  opacity: 1;
+  transform: none;
+}
+
 /* ---------- pricing ---------- */
 
 .plans {
