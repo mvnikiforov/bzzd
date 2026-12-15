@@ -30,7 +30,7 @@
 ```
 index.html                     главная
 styles.css                     стили и токены (цвета в :root)
-script.js                      слайдер, предпросмотр фото
+script.js                      слайдер, предпросмотр фото, анимации сюжетов
 assets/coloring/*.jpg          превью раскрасок
 assets/coloring/*.pdf          листы для печати: A5 альбомный, поля 8 мм
 assets/favicon.svg             иконка сайта
