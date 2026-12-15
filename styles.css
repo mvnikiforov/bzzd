@@ -258,26 +258,34 @@ h1 em {
   display: block;
   user-select: none;
   pointer-events: none;
+  transform: scale(0.9);
+  /* мягкое слияние с продолжением кадра: без жёстко обрезанных краёв */
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 78%, transparent 100%);
+  mask-image: radial-gradient(ellipse at center, #000 78%, transparent 100%);
 }
 
 .compare-layer {
   position: absolute;
   inset: 0;
   pointer-events: none;
+}
+
+.before-layer {
+  --fill: url("assets/before-after/before-ferrari.jpg");
+}
+
+.after-layer {
+  --fill: url("assets/before-after/after-ferrari.jpg");
   clip-path: inset(0 0 0 var(--pos));
 }
 
-/* Размытое продолжение кадра: чтобы при уменьшении картинки не было пустых краёв */
+/* Продолжение кадра тем же исходником, чтобы не было белых полос */
 .compare-layer::before {
   content: "";
   position: absolute;
   inset: -8%;
-  background: url("assets/before-after/after-ferrari.jpg") center / cover no-repeat;
+  background: var(--fill) center / cover no-repeat;
   filter: blur(20px);
-}
-
-.compare-img.after {
-  transform: scale(0.9);
 }
 
 .compare-handle {
