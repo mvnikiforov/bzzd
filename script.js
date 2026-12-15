@@ -56,5 +56,49 @@ form?.addEventListener('submit', (e) => {
     'Демо-режим: здесь будет оплата и генерация. Фото никуда не отправляется.';
 });
 
+// Раздел «Выбери сюжет»: появление при скроллинге, параллакс и выбор сцены
+const scenes = document.getElementById('scenes');
+
+if (scenes) {
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (reduced) {
+    scenes.classList.add('is-visible');
+  } else {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          scenes.classList.add('is-visible');
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.12 },
+    );
+    observer.observe(scenes);
+
+    // --p: насколько раздел прошёл через экран (0 → 1)
+    let frame = 0;
+    const updateProgress = () => {
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        const rect = scenes.getBoundingClientRect();
+        const progress = (window.innerHeight - rect.top) / (window.innerHeight + rect.height);
+        scenes.style.setProperty('--p', Math.min(1, Math.max(0, progress)).toFixed(4));
+      });
+    };
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    window.addEventListener('resize', updateProgress);
+    updateProgress();
+  }
+
+  const sceneCards = scenes.querySelectorAll('.scene-card');
+  sceneCards.forEach((card) => {
+    card.addEventListener('click', () => {
+      sceneCards.forEach((c) => c.setAttribute('aria-pressed', String(c === card)));
+    });
+  });
+}
+
 const year = document.getElementById('year');
 if (year) year.textContent = new Date().getFullYear();
